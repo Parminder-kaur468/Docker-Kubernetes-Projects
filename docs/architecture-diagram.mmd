@@ -1,0 +1,10 @@
+flowchart TB
+  SRC["Application source"] --> IMG["Docker image build"]
+  IMG --> REG["Container registry"]
+  REG --> K8S["Kubernetes cluster"]
+  K8S --> DEP["Deployment"]
+  DEP --> POD["Application Pods"]
+  POD --> SVC["ClusterIP Service"]
+  SVC --> IN["Ingress / Gateway · optional"]
+  POD --> PROBE["Readiness and liveness probes"]
+  POD --> LIMIT["CPU and memory requests / limits"]
